@@ -1,0 +1,237 @@
+/* Importar fuente */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --verde-principal: #4CAF50;
+    --verde-oscuro: #388E3C;
+    --gris-fondo: #f9fbf9;
+    --texto: #333;
+    --blanco: #ffffff;
+    --borde: #e0e0e0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--gris-fondo);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Navegación --- */
+header {
+    background-color: var(--blanco);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    color: var(--verde-principal);
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+header ul li a:hover {
+    color: var(--verde-principal);
+}
+
+/* --- Contenedor Principal --- */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* --- Estilo Unificado para Secciones y Formularios --- */
+section, form {
+    background: var(--blanco);
+    margin-bottom: 40px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+section { align-items: center; text-align: center; }
+
+h2 {
+    color: var(--verde-oscuro);
+    border-bottom: 2px solid #f0fdf0;
+    padding-bottom: 12px;
+    margin-top: 0;
+    text-align: center;
+}
+
+/* --- Estilos de Formulario --- */
+form label {
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: var(--verde-oscuro);
+}
+
+form input, form select {
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--verde-principal);
+    background-color: #f7fcf7;
+}
+
+fieldset {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 25px;
+    background-color: #fafafa;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 10px;
+    color: var(--verde-principal);
+}
+
+button {
+    background-color: var(--verde-principal);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background-color: var(--verde-oscuro);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* --- Imágenes --- */
+section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* --- Convenios --- */
+#covenios ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+#covenios ul li a {
+    display: block;
+    padding: 12px;
+    background: #f1f8f1;
+    color: var(--verde-oscuro);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#covenios ul li a:hover {
+    background: var(--verde-principal);
+    color: white;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 600px) {
+    header { flex-direction: column; gap: 10px; }
+    main { margin-top: 20px; }
+}
+
+/* --- Tabla de Administración --- */
+.admin-table-container {
+    overflow-x: auto; /* Evita que la tabla rompa el diseño en celulares */
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+}
+
+.admin-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background-color: var(--blanco);
+    margin: 0; /* Quitamos el margen porque ahora lo tiene el contenedor */
+}
+
+.admin-table th, .admin-table td { 
+    border-bottom: 1px solid var(--borde); 
+    padding: 12px 15px; 
+    text-align: left; 
+}
+
+.admin-table th { 
+    background-color: var(--verde-principal); 
+    color: var(--blanco); 
+    font-weight: 600;
+}
+
+/* Redondear solo las esquinas superiores del encabezado */
+.admin-table th:first-child { border-top-left-radius: 8px; }
+.admin-table th:last-child { border-top-right-radius: 8px; }
+
+/* Quitar el borde inferior a la última fila para que no choque con el contenedor */
+.admin-table tr:last-child td { border-bottom: none; }
+
+.admin-table tr:hover {
+    background-color: #f1f8f1; 
+}
+
+/* --- Botones de Acción (Tabla) --- */
+.btn-edit, .btn-delete { 
+    text-decoration: none; 
+    font-weight: 600;
+    transition: color 0.3s;
+    font-size: 0.9rem;
+}
+
+.btn-edit { color: #1976D2; margin-right: 15px; }
+.btn-edit:hover { color: #0D47A1; }
+
+.btn-delete { color: #e53935; }
+.btn-delete:hover { color: #c62828; }
